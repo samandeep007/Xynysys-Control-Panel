@@ -1,0 +1,1 @@
+import Activity from'../models/Activity.js';export async function audit({req,project,action,detail,entityType,entityId,metadata}){try{await Activity.create({project,actor:req.user?._id,action,detail,entityType,entityId,metadata})}catch(e){console.error('Audit write failed',e.message)}}

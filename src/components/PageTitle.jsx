@@ -1,0 +1,2 @@
+import{useEffect}from'react';import{useLocation}from'react-router-dom';
+const titles=[[/^\/projects\//,'Project Workspace'],[/^\/projects$/,'Projects'],[/^\/people$/,'People'],[/^\/organization$/,'Organization'],[/^\/messages/,'Messages'],[/^\/calendar$/,'Calendar'],[/^\/performance/,'Performance'],[/^\/my-work$/,'My Work'],[/^\/profile$/,'Profile'],[/^\/$/,'Overview']];export default function PageTitle(){const{pathname}=useLocation();useEffect(()=>{document.title=`${titles.find(([r])=>r.test(pathname))?.[1]||'Control'} | Xynysys Corporation`},[pathname]);return null}
